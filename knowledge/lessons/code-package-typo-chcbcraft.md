@@ -1,6 +1,6 @@
 # dto-module 包名是 com.chcbcraft（历史 typo），新文件极易写错
 trigger: 在 note 项目 dto-module 下新建 Java 文件、或编译报「程序包X不存在/找不到符号」但类明明存在时
-scope: note 项目（D:/pro/note_project/note）
+scope: note 项目（D:/pro/note_project/noteback，2026-12-05 后端仓根目录由 note 改名 noteback）
 
 ## 错误表现
 - 新写的类 package 声明成了 `com.chbcraft.dto.enums`（正确是 `com.chcbcraft`，多一个 c）。

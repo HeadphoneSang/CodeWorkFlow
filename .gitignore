@@ -1,0 +1,5 @@
+# 凭据类文件，禁止入库
+workspace/*/CREDENTIALS.md
+CREDENTIALS.md
+*.pem
+*.key

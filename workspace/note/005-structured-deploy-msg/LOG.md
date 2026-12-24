@@ -1,0 +1,4 @@
+- [2026-11-08 21:01][claude-code:backend] 需求占位登记：005-structured-deploy-msg。前置：004 已 Review 通过置 DONE（用户在 40ce04e 自行将 qqbot 配置挪到 Nacos 并接入 controller，QqBotProperties 增加 userId、QqMessageService 增加 sendToUser(message) 重载）。本需求把 deploy 方法发出的通知改为结构化部署报告。沿用分支 feature/deploy/rpcqqmsg。
+- [2026-11-08 21:01][claude-code:backend] 认领 backend 角色，开始实现。
+- [2026-11-08 21:04][claude-code:backend] 实现完成并提交 0d26384：新增 service/DeployNotifyMessage（状态 emoji/任务ID/提交短sha·commitAt/完成时刻/耗时/退出码/输出尾部 500 截断，空字段兜底 -/(无输出)）；DeployController 用 System.currentTimeMillis 计时包住 deploy()，成功/失败统一在一处发结构化报告（发消息失败不影响部署结果），DeployLog 入库逻辑未动。中途踩坑：controller 漏 import DeployNotifyMessage 导致编译失败，补 import 后修复。新增单测 8 例（DeployNotifyMessageTest 4 + DeployControllerTest 4：成功/失败/401不发/400不执行），deploy-module 共 18 例全绿（mvn -pl deploy-module -am test）。STRUCTURE.md 已同步（0d26384）。置 REVIEW，等待用户 Code Review。
+- [2026-11-08 21:10][claude-code:backend] 用户 Code Review 通过，角色置 DONE，需求收尾。

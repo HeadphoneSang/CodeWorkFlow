@@ -1,0 +1,11 @@
+- [2026-12-08][claude-code:ops] 需求 001-console-fix 占位登记：修复 minio-1 web-console（9001）访问异常
+- [2026-12-08][claude-code:ops] 摸清集群现状：两节点 minio 容器均 Up，minio-2 公网 9000/9003 正常；minio-1 9001 异常待排查
+- [2026-12-08][claude-code:ops] 排查进展：两机本机/公网 9000/9001 页面均 200；证书正常（CA 一致、SAN 含主机名+内外网 IP、10 年期）；前端 JS 一致
+- [2026-12-08][claude-code:ops] 发现：grid 长连接间歇性断开（两边均报 last pong too old / connection reset by peer），疑运营商劫持设备掐断长连接；但集群健康端点 200
+- [2026-12-08][claude-code:ops] 发现：.env 密码（po008123123）登录 console 返回 invalid login，实际 root 密码与 .env 不一致，需用户提供
+- [2026-12-08][claude-code:ops] 【根因定位】minio-2:9003 端口传输速度仅 84KB/s（minio-1:9001 为 395KB/s），下载 3.2MB 的 main.js 需 38.6s，远超浏览器超时 → ERR_CONNECTION_CLOSED 200 (OK) → console 转圈。服务本身正常（本机/公网回环均完整下载）
+- [2026-12-08][claude-code:ops] 疑点：minio-2 公网回环访问 9003 正常但本地公网访问慢，疑云防火墙/NAT 对 9003 端口限速
+- [2026-12-08][claude-code:ops] 【根因深化】抓包证实：minio-1 出站链路劫持设备对 SNI=主机名(minio-2) 的 TLS 握手注入 RST(errno=104) 掐断，SNI=IP 放行 → 集群内部互访(固定用主机名SNI)间歇断连 → Network:1/2 + console 转圈
+- [2026-12-09][claude-code:ops] 修复方案确认：两机拓扑串由主机名改为公网 IP（SNI 用 IP 绕过劫持），原配置已备份（.bak-20261209），用户同意现在重启
+- [2026-12-09][claude-code:ops] 【方案v2尝试】绑定公网IP到lo + 拓扑改公网IP：IP SNI 确实绕过劫持（grid 不再 reset），但纯IP拓扑导致 MinIO 无法识别本机(local host not found)；双独立参数写法又导致 drive ordering/format.json 不匹配（有数据风险）。已全部回滚，集群恢复健康
+- [2026-12-09][claude-code:ops] 结论：MinIO 拓扑必须保持主机名形式（与 format.json 的 erasure 布局绑定），无法直接改 IP。劫持设备掐 SNI=主机名 的问题需要另寻解法（治本联系运营商/云厂商，或接受间歇性）

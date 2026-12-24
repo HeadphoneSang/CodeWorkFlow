@@ -1,0 +1,4 @@
+# Shell scripts must stay LF or git-bash fails with "bad interpreter"
+*.sh  text eol=lf
+# Windows batch files need CRLF
+*.bat text eol=crlf

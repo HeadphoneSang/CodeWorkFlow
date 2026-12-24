@@ -1,0 +1,4 @@
+- [2026-11-18 10:12][claude-code:backend] 需求占位登记 + 认领：给 auth-common JwtService 补全方法 Javadoc；按用户指示直接在 feature/auth-module/doubleToken（HEAD 8b1fa6b）提交，不另建分支。注意：真实目录有用户未提交的 UserController.java WIP，本需求提交时只挑 JwtService 相关文件，不带入
+- [2026-11-18 10:12][claude-code:backend] STRUCTURE.md 刷新：f9c8a96→8b1fa6b 期间新增 auth-common 模块（JwtUtil→JwtService、RedisAuthUtil→RedisAuthService 迁移合并）、gateway 增 RedisConfig+lua 脚本、auth/gateway 测试类被删，已同步
+- [2026-11-18 10:19][claude-code:backend] 实现完成：JwtService 14 方法/构造器 Javadoc 全补全（含类级协议说明），diff 过滤校验零代码改动；顺手修 dto UserContextTest 基线机械漂移（set 三参签名）单独提交 974cec6；mvn -pl auth-common -am test 全绿（7 tests）。Javadoc 主体提交 a53a175。置 REVIEW 等待用户 Code Review。注：期间用户工作区新增 UserContextInterceptor/UserContext/GlobalJwtFilter 三个 doubleToken WIP 改动，均未带入本需求提交
+- [2026-11-18 10:23][claude-code:backend] 用户 Code Review 通过（"ok了"），008 置 DONE。需求未改文件布局，STRUCTURE.md 无需刷新

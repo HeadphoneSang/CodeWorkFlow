@@ -14,7 +14,7 @@
 
 ## 快速开始
 
-1. 在智能体（Claude Code / Codex 等）中打开本目录开启会话；
+1. 运行启动脚本 `./start.sh`（Git Bash）或 `start.bat`（cmd / 双击）——它自动定位工作区、把 `_bootstrap.md` 注入 Claude Code 系统提示词并打开会话；也可手动在智能体中打开本目录开启会话；
 2. 适配层（`CLAUDE.md` / `AGENTS.md`）自动路由到统一提示词 `AGENT_GUID.md`；
 3. 智能体列出 `./workspace/` 下的已有项目供你选择，或选择**新建项目**（需提供项目名 + 真实项目目录，自动 `git init`）；
 4. 之后的一切行为都由 `AGENT_GUID.md` 约束。
@@ -26,6 +26,9 @@ agent_code_workflow/
 ├── AGENT_GUID.md               # ★ 唯一提示词来源（所有智能体统一遵循）
 ├── CLAUDE.md                   # Claude Code 适配层：只路由，不存内容
 ├── AGENTS.md                   # Codex 适配层：只路由，不存内容
+├── start.sh / start.bat        # 启动脚本：把 _bootstrap.md 注入系统提示词后拉起 Claude Code
+├── _bootstrap.md               # 注入系统提示词的启动引导语（极小，指向 AGENT_GUID §0）
+├── .gitattributes              # 锁定 *.sh=LF / *.bat=CRLF，防 Windows 行尾坑
 ├── _refs/                      # 提示词引用层（模板/格式/流程，按需读取）
 │   ├── templates.md            #   各状态文件的 Markdown 模板
 │   ├── knowledge.md            #   经验正文格式与沉淀细节
